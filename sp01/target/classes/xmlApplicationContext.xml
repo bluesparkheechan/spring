@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+	<!-- Spring이 관리할 Bean 등록(클래스의 풀 주소 써줘야함) -->
+	<bean id="samsungTv" class="com.yedam.app.xml.SamsungTv"/>
+	<bean id="appleTv" class="com.yedam.app.xml.AppleTv"/>
+	
+	<!-- DI설정 -->
+	<bean id="chef" class="com.yedam.app.xml.Chef"/>
+	<bean id="restaurant" class="com.yedam.app.xml.Restaurant">
+		<!-- 생성자 인젝션 -->		
+		<constructor-arg ref="chef"/>
+		
+		<!-- 세터 인젝션 -->
+		<property name="chef" ref="chef"/>
+	</bean>
+</beans>

@@ -5,7 +5,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-@MapperScan //Mapper의 Interface를 스캔 => Bean으로 등록
+@MapperScan(basePackages = "com.yedam.app.emp.**.mapper") //Mapper의 Interface를 스캔 => Bean으로 등록
 public class Sp02Application {
 
 	public static void main(String[] args) {
